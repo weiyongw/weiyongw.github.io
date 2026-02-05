@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唯庸 | AI Agent 布道者</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #fafafa;
+            color: #0a0a0a;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 50%, #faf5ff 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-premium {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-premium:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(124, 58, 237, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04);
+            border-color: rgba(124, 58, 237, 0.1);
+        }
+
+        .link-elegant {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .link-elegant::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #7c3aed;
+            transition: width 0.3s ease;
+        }
+
+        .link-elegant:hover::after {
+            width: 100%;
+        }
+
+        .link-elegant:hover {
+            color: #7c3aed;
+        }
+
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .icon-circle:hover {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            transform: scale(1.1);
+            box-shadow: 0 8px 16px rgba(124, 58, 237, 0.2);
+        }
+
+        .icon-circle:hover i {
+            color: #ffffff;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 32px;
+            background: linear-gradient(180deg, #7c3aed 0%, #a855f7 100%);
+            border-radius: 2px;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, #7c3aed 0%, #a855f7 100%);
+            transition: height 0.4s ease;
+        }
+
+        .project-card:hover::before {
+            height: 100%;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(124, 58, 237, 0.08);
+            color: #7c3aed;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-delay-1 { animation-delay: 0.1s; }
+        .animate-delay-2 { animation-delay: 0.2s; }
+        .animate-delay-3 { animation-delay: 0.3s; }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .divider-elegant {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(124, 58, 237, 0.2) 50%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-xl font-bold tracking-tight">唯庸</div>
+                <div class="hidden md:flex gap-8 text-sm font-medium">
+                    <a href="#about" class="link-elegant text-gray-600">关于</a>
+                    <a href="#projects" class="link-elegant text-gray-600">作品</a>
+                    <a href="#contact" class="link-elegant text-gray-600">联系</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg pt-32 pb-20 md:pt-40 md:pb-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-4xl animate-fade-in">
+                <div class="mb-6">
+                    <span class="badge">AI AGENT 布道者</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black mb-8 leading-none tracking-tight">
+                    唯庸
+                </h1>
+                <p class="text-2xl md:text-3xl text-gray-700 mb-6 font-light leading-relaxed">
+                    产品经理 · 开源社区主理人 · 效率革命推动者
+                </p>
+                <p class="text-lg text-gray-500 mb-12 leading-relaxed max-w-2xl">
+                    前字节跳动AI产品经理 | 得到APP AI学习圈特聘讲师<br>
+                    致力于用AI解放10000人的生产力
+                </p>
+
+                <!-- Social Links -->
+                <div class="flex gap-4 mb-16">
+                    <a href="https://okjk.co/GzVOHr" target="_blank" class="icon-circle">
+                        <i class="fas fa-globe text-gray-600"></i>
+                    </a>
+                    <a href="https://space.bilibili.com/3546742760934321" target="_blank" class="icon-circle">
+                        <i class="fab fa-bilibili text-gray-600"></i>
+                    </a>
+                    <a href="#contact" class="icon-circle">
+                        <i class="fab fa-weixin text-gray-600"></i>
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-8 max-w-2xl">
+                    <div class="animate-fade-in animate-delay-1">
+                        <div class="stat-number">4000+</div>
+                        <div class="text-sm text-gray-500 mt-2">认证学员</div>
+                    </div>
+                    <div class="animate-fade-in animate-delay-2">
+                        <div class="stat-number">20+</div>
+                        <div class="text-sm text-gray-500 mt-2">企业转型</div>
+                    </div>
+                    <div class="animate-fade-in animate-delay-3">
+                        <div class="stat-number">10K</div>
+                        <div class="text-sm text-gray-500 mt-2">生产力目标</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16">
+                <h2 class="section-title text-4xl md:text-5xl font-bold mb-4 pl-8">关于我</h2>
+                <p class="text-gray-500 pl-8 max-w-2xl">
+                    深耕AI领域，专注于智能体技术的实践与推广
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card-premium rounded-2xl p-8">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-purple-100 flex items-center justify-center mb-6">
+                        <i class="fas fa-chalkboard-teacher text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">AI企业转型咨询</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        已助力20+团队完成智能体工作流部署，拥有4000+学员认证的培训经验
+                    </p>
+                    <div class="text-xs text-purple-600 font-medium">企业级解决方案</div>
+                </div>
+
+                <div class="card-premium rounded-2xl p-8">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">万人智能体计划</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        致力于用AI解放10000人的生产力，推动效率革命
+                    </p>
+                    <div class="text-xs text-blue-600 font-medium">社区驱动</div>
+                </div>
+
+                <div class="card-premium rounded-2xl p-8">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-indigo-50 to-indigo-100 flex items-center justify-center mb-6">
+                        <i class="fas fa-rocket text-2xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">独立产品开发</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        使用AI不写一行代码，实现产品商业化落地
+                    </p>
+                    <div class="text-xs text-indigo-600 font-medium">创新实践</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="divider-elegant"></div>
+    </div>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16">
+                <h2 class="section-title text-4xl md:text-5xl font-bold mb-4 pl-8">精选作品</h2>
+                <p class="text-gray-500 pl-8 max-w-2xl">
+                    从理论到实践，打造完整的AI学习与应用生态
+                </p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Project 1 -->
+                <a href="https://agent101.feishu.cn/wiki/KLarwIA1piLrBYk7bf2cBf3HnNe" target="_blank"
+                   class="card-premium project-card rounded-2xl p-8 md:p-10 block group">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
+                                    <i class="fas fa-robot text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold group-hover:text-purple-600 transition-colors">
+                                        Agent 101 智能体指北
+                                    </h3>
+                                    <span class="text-xs text-gray-400 uppercase tracking-wider">Knowledge Base</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                全面的智能体开发指南，帮助开发者快速入门AI Agent技术。涵盖从基础概念到实战应用的完整知识体系。
+                            </p>
+                            <div class="flex items-center text-purple-600 font-medium text-sm">
+                                <span>查看详情</span>
+                                <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 2 -->
+                <a href="https://agent101.cn/" target="_blank"
+                   class="card-premium project-card rounded-2xl p-8 md:p-10 block group">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                                    <i class="fas fa-graduation-cap text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold group-hover:text-blue-600 transition-colors">
+                                        唯庸的AI公开课
+                                    </h3>
+                                    <span class="text-xs text-gray-400 uppercase tracking-wider">Online Course</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                系统化的AI学习课程，从基础到进阶的完整学习路径。帮助学员建立扎实的AI应用能力。
+                            </p>
+                            <div class="flex items-center text-blue-600 font-medium text-sm">
+                                <span>查看详情</span>
+                                <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 3 -->
+                <a href="https://yonote.net/" target="_blank"
+                   class="card-premium project-card rounded-2xl p-8 md:p-10 block group">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center">
+                                    <i class="fas fa-brain text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold group-hover:text-indigo-600 transition-colors">
+                                        YoNote 万物可视化Agent
+                                    </h3>
+                                    <span class="text-xs text-gray-400 uppercase tracking-wider">Product</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                创新的可视化智能体工具，让AI交互更加直观高效。通过可视化界面降低AI应用门槛。
+                            </p>
+                            <div class="flex items-center text-indigo-600 font-medium text-sm">
+                                <span>查看详情</span>
+                                <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-gradient-to-b from-white to-purple-50/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">让我们一起探索AI的未来</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    如果你对AI Agent、企业转型或效率革命感兴趣，欢迎与我交流
+                </p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-6 mb-12">
+                    <div class="card-premium rounded-2xl p-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fab fa-weixin text-2xl text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">微信</p>
+                                <p class="font-semibold text-lg">wangweiyong0219</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-premium rounded-2xl p-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-purple-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-bullhorn text-2xl text-purple-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">公众号</p>
+                                <p class="font-semibold text-lg">唯庸AI进化论</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="flex justify-center gap-4">
+                        <a href="https://okjk.co/GzVOHr" target="_blank" class="icon-circle">
+                            <i class="fas fa-globe text-gray-600"></i>
+                        </a>
+                        <a href="https://space.bilibili.com/3546742760934321" target="_blank" class="icon-circle">
+                            <i class="fab fa-bilibili text-gray-600"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-sm text-gray-400">&copy; 2026 唯庸. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.05)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.8)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-premium').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
